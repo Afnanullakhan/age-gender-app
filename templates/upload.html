@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Age & Gender Detection</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Arial", sans-serif;
+
+        /* Background image */
+        background-color: rgb(213, 213, 235);
+        background-image: url("{{ url_for('static', filename='gb1.jpg') }}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        /* Flex center for container */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      /* Header */
+      header {
+        width: 100%;
+        padding: 30px 0;
+        background: linear-gradient(
+          to right,
+          rgb(227, 100, 174),
+          rgb(34, 106, 215)
+        );
+        color: white;
+        text-align: center;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      }
+
+      /* Container for form */
+      .container {
+        background: rgba(0, 0, 0, 0.7); /* semi-transparent dark card */
+        padding: 40px 60px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        color: white;
+        max-width: 400px;
+        width: 90%;
+        margin-top: 40px; /* Gap between header and container */
+      }
+
+      /* Form elements */
+      .container h1 {
+        margin-bottom: 30px;
+        font-size: 22px;
+        line-height: 1.4;
+      }
+
+      input[type="file"] {
+        width: 100%;
+        padding: 10px;
+        margin: 15px 0;
+        border-radius: 8px;
+        border: none;
+        background-color: #333;
+        color: white;
+      }
+
+      input[type="submit"] {
+        background: linear-gradient(to right, #227ad7, #e364ae);
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      input[type="submit"]:hover {
+        background: linear-gradient(to right, #e364ae, #227ad7);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>DEEP LEARNING-BASED HUMAN AGE AND GENDER RECOGNITION</h1>
+    </header>
+
+    <div class="container">
+      <h1>UPLOAD AN IMAGE</h1>
+      <form action="/predict" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required />
+        <br />
+        <input type="submit" value="Upload & Predict" />
+      </form>
+    </div>
+  </body>
+</html>

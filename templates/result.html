@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif, Haettenschweiler, 'Arial Narrow Bold', sans-serif, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #F5F5F5;
+
+          background-image: url("{{ url_for('static', filename='bg3.jpg') }}");
+        background-size: cover;      /* Fill screen */
+        background-position: center; /* Center the image */
+        background-repeat: no-repeat; /* No repeat */   
+        }
+        .container {
+            display: flex;
+            background: linear-gradient(to right,rgb(227, 100, 174), rgb(34, 106, 215));
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(250, 248, 248, 0.2);
+            height: 300px;
+            width: 600px;
+        }
+        .image-section {
+            text-align: center;
+            margin-right: 30px;
+        }
+        .image-section img {
+            border-radius: 10px;
+            max-width: 350px;
+            max-height: 350px;
+        }
+        .image-section .upload-again {
+            margin-top: 15px;
+        }
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: whitesmoke;
+        }
+        .info-section p {
+            font-size: 22px;
+            margin: 15px 0;
+        }
+        .upload-again button {
+            background: linear-gradient(45deg, #131111, #f1f1f166); /* Gradient for pop */
+    color: #ffffff;                /* White text */
+    border: none;
+    padding: 8px 16px;
+    padding-top: 16px;  
+    padding-bottom: 16px;       /* Bigger button */
+    border-radius: 12px;        /* Rounded edges */
+    cursor: pointer;
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif; /* Modern font */
+    font-weight: 400;           /* Bold text */
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;  /* Strong CTA */
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3); /* 3D pop effect */
+    transition: all 0.3s ease;  /* Smooth hover */
+        }
+        .upload-again button:hover {
+             background: linear-gradient(45deg, #FF8A50, #FF5722); /* Reverse gradient */
+    transform: translateY(-3px); /* Slight lift */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4); /* Bigger shadow on hover */
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left: Uploaded Image -->
+        <div class="image-section">
+            <img src="{{ url_for('static', filename=image) }}" alt="Uploaded Image">
+            <div class="upload-again">
+                <form action="/" method="get">
+                    <button type="submit">Upload Another Image</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Predictions -->
+        <div class="info-section">
+            <p><b>Gender:</b> {{ gender }}</p>
+            <p><b>Age:</b> {{ age }}</p>
+        </div>
+    </div>
+</body>
+</html>
